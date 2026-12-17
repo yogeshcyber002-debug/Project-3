@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c2407a">
+<meta name="description" content="A little birthday chat made with love by Yogesh for Ankuuu.">
+<title>Yogesh 💌 · For Ankuuu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Lock: secret code -->
+<div id="lock" class="lock">
+  <div class="lock-card">
+    <div class="lock-avatar">Y</div>
+    <h1>Yogesh 💌</h1>
+    <p class="lock-sub">Ek chhoti si chat, sirf tumhare liye</p>
+    <form id="gateForm" class="gate-form">
+      <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="Secret code" autocomplete="off" aria-label="Secret code">
+      <button class="btn" type="submit">Open chat</button>
+    </form>
+    <small class="hint">Hint: Our Birthday</small>
+    <p id="err" class="err" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- Chat -->
+<div class="phone" id="phone" hidden>
+  <header class="chat-head">
+    <div class="avatar">Y</div>
+    <div class="who"><b>Yogesh 💌</b><small id="status">online</small></div>
+    <button id="musicBtn" class="music" type="button" aria-label="Music">♫</button>
+  </header>
+  <main id="chat" class="chat" aria-live="polite"></main>
+  <footer id="replies" class="replies"></footer>
+</div>
+
+<div id="garden" class="garden" hidden>
+  <canvas id="flowers" aria-hidden="true"></canvas>
+  <p class="garden-text">1000 phool, tumhare liye 💐</p>
+  <button id="gardenClose" class="btn garden-btn" type="button" hidden>Continue ♥</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

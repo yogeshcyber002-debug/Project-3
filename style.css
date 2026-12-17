@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:'Nunito',system-ui,sans-serif;color:#4a2233;background:#f6e9f1}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* ----- lock ----- */
+.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#c2407a,#7b2a6b);z-index:10;padding:20px;transition:opacity .6s}
+.lock.gone{opacity:0;pointer-events:none}
+.lock-card{width:100%;max-width:340px;background:rgba(255,255,255,.96);border-radius:28px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.lock-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ff8fb3,#c2407a);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+.lock h1{margin:0;font-size:22px;color:#4a2233}
+.lock-sub{margin:0;color:#8a5a72;font-size:14px}
+.gate-form{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.gate-form input{border:2px solid #f2c4da;border-radius:14px;padding:13px;text-align:center;font-size:18px;letter-spacing:.35em;outline:none;background:#fff;color:#4a2233}
+.gate-form input:focus{border-color:#e0457f}
+.hint{color:#b07a95}
+.err{margin:0;color:#c2407a;font-weight:700;min-height:20px;font-size:14px}
+
+/* ----- phone frame ----- */
+.phone{position:fixed;inset:0;z-index:1;max-width:460px;margin:0 auto;display:flex;flex-direction:column;background:#f6e9f1;background-image:radial-gradient(circle at 20% 10%,#fbd9e8 0,transparent 40%),radial-gradient(circle at 90% 90%,#e9d6f5 0,transparent 40%)}
+
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#c2407a;color:#fff;box-shadow:0 4px 14px rgba(120,20,70,.25);flex-shrink:0}
+.avatar{width:40px;height:40px;border-radius:50%;background:#fff;color:#c2407a;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.who{display:flex;flex-direction:column;line-height:1.2;flex:1}
+.who small{opacity:.85;font-size:12px}
+.music{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;width:38px;height:38px;font-size:16px}
+.music.on{background:#fff;color:#c2407a}
+
+/* ----- chat ----- */
+.chat{flex:1;overflow-y:auto;padding:16px 12px 8px;display:flex;flex-direction:column;gap:8px;min-height:0;scroll-behavior:smooth}
+.bubble{max-width:82%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.5;box-shadow:0 2px 6px rgba(120,40,80,.1);animation:pop-in .35s ease both;word-wrap:break-word}
+.bubble.them{background:#fff;color:#4a2233;border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.me{background:#ffc2d9;color:#6a1f47;border-bottom-right-radius:4px;align-self:flex-end}
+.bubble.big{font-size:22px;padding:14px 18px;text-align:center}
+@keyframes pop-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+.typing-dots{display:flex;gap:4px;padding:12px 14px;width:auto}
+.typing-dots i{width:7px;height:7px;border-radius:50%;background:#c79ab0;animation:dot 1.1s infinite ease-in-out}
+.typing-dots i:nth-child(2){animation-delay:.15s}
+.typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-5px);opacity:1}}
+
+.photo-bubble{padding:8px 8px 12px;background:#fff}
+.photo-bubble img{width:240px;max-width:100%;border-radius:12px;display:block;cursor:pointer;transition:transform .3s}
+.photo-bubble img:active{transform:scale(.97)}
+.photo-bubble span{display:block;margin-top:8px;font-size:13px;color:#8a5a72;text-align:center}
+
+.cake-bubble{font-size:72px;line-height:1;background:transparent;box-shadow:none;padding:4px}
+.cake-bubble.blow{animation:wobble .6s ease}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+.bubble.bouquet-bubble{display:flex;flex-direction:row;gap:6px;justify-content:center;align-items:flex-end;max-width:100%;width:100%;background:radial-gradient(circle at 50% 40%,#3a1428,#170712 80%);border-radius:22px;box-shadow:0 10px 28px rgba(60,10,40,.35);padding:14px 10px 6px}
+.bq{width:33%;height:auto;animation:rise .8s ease both;filter:drop-shadow(0 6px 12px rgba(194,64,122,.25))}
+@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+
+/* ----- replies ----- */
+.replies{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 12px 14px;min-height:56px;flex-shrink:0}
+.reply{border:2px solid #e0457f;background:#fff;color:#c2407a;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;animation:pop-in .3s ease both}
+.reply:hover{background:#fff0f6}
+
+/* ----- 1000 flower bouquet (canvas, above the chat) ----- */
+.garden{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 60%,#7b2a5a,#2a0f20 75%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:28px;overflow:hidden}
+.garden canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.garden-text{position:absolute;top:14%;left:0;right:0;margin:0;text-align:center;color:#ffd6e6;font-weight:800;font-size:18px;z-index:1}
+.garden-btn{position:relative;z-index:1}
+
+/* ----- effects ----- */
+.pop{position:fixed;pointer-events:none;font-size:20px;color:#e0457f;animation:pop 1.1s ease-out forwards;z-index:50}
+@keyframes pop{to{transform:translate(var(--dx),-130px) scale(.6);opacity:0}}
+.confetti{position:fixed;top:-12px;z-index:40;pointer-events:none}
